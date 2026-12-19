@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ventureforge-ai",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application" },
+  "d1_databases": [{ "binding": "DB", "database_name": "ventureforge-ai", "database_id": "REPLACE_WITH_D1_DATABASE_ID" }],
+  "r2_buckets": [{ "binding": "ARTIFACTS", "bucket_name": "ventureforge-ai-artifacts" }],
+  "queues": { "producers": [{ "binding": "AGENT_EVENTS", "queue": "ventureforge-agent-events" }], "consumers": [{ "queue": "ventureforge-agent-events", "max_batch_size": 10, "max_retries": 3 }] },
+  "durable_objects": { "bindings": [{ "name": "PROJECT_COORDINATOR", "class_name": "ProjectCoordinator" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProjectCoordinator"] }],
+  "vars": { "AI_API_BASE": "https://api.openai.com/v1", "AI_MODEL": "gpt-4.1-mini" }
+}
